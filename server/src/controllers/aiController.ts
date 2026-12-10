@@ -75,17 +75,18 @@ STRICT LENGTH & STYLE RULES:
 - Keep the entire output SHORT (strictly under 90–110 words, or 4–7 concise lines).
 - Avoid fluff, long greetings, repetitive explanations, or filler paragraphs.
 - Every line must carry clear meaning, action, or deadline.
+- Output PLAIN TEXT ONLY. NEVER use asterisks/stars (* or **), markdown formatting, or headings (#). Use plain dashes (-) or numbers (1., 2.) for lists.
 
 Selected Tone: ${toneConfig.label}
 ${toneConfig.guidelines}
 
 FORMAT FOR "${type.toUpperCase()}":
-- email: "Subject: ...", brief 1-line greeting, 1-2 short meaningful paragraphs or 2-3 bullets, and compact sign-off (${userFullName}, ${userDesignation}, CSE, Anurag University).
+- email: "Subject: ...", brief 1-line greeting, 1-2 short meaningful paragraphs or 2-3 plain bullets, and compact sign-off (${userFullName}, ${userDesignation}, CSE, Anurag University).
 - task: Title, 1-sentence objective, 2-3 concise deliverable bullets, and deadline line.
 - announcement: "CIRCULAR: CSE DEPARTMENT", date (${new Date().toLocaleDateString('en-IN')}), 2-4 crisp sentences/bullets, and short sign-off.
 - meeting: Title, 1-line purpose, 3-4 short bullet agenda items, and time/venue line.`;
 
-          const userContent = `Draft a short, meaningful ${type} in a "${toneConfig.label}" tone for:\n"${cleanPrompt}"`;
+          const userContent = `Draft a short, meaningful ${type} in a "${toneConfig.label}" tone (plain text only, no stars or asterisks) for:\n"${cleanPrompt}"`;
 
           const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
@@ -108,6 +109,8 @@ FORMAT FOR "${type.toUpperCase()}":
           if (json.choices && json.choices.length > 0 && json.choices[0].message?.content) {
             const cleanedDraft = json.choices[0].message.content
               .replace(/<think>[\s\S]*?<\/think>/gi, '')
+              .replace(/^\s*\*\s+/gm, '- ')
+              .replace(/\*/g, '')
               .trim();
             res.json({
               success: true,
