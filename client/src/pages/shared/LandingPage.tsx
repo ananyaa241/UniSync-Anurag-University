@@ -291,8 +291,12 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="text-center md:text-right text-[11px] text-gray-400 space-y-0.5">
-              <p>Developed by: <strong className="text-white">Sai Ananya Gajjala</strong> (HT No: <span className="font-mono text-gray-300">24EG105Q08</span>)</p>
-              <p>Contact: <a href="mailto:24eg105q08@anurag.edu.in" className="text-gray-300 hover:text-white underline">24eg105q08@anurag.edu.in</a></p>
+              <p>Developed by <strong className="text-white">Sai Ananya Gajjala and Team</strong></p>
+              <p>
+                Contact: <a href="tel:+919046359498" className="text-gray-300 hover:text-white underline">+91 9046359498</a>
+                {' '}&bull;{' '}
+                <a href="mailto:24eg105q08@anurag.edu.in" className="text-gray-300 hover:text-white underline">24eg105q08@anurag.edu.in</a>
+              </p>
             </div>
           </div>
 
@@ -348,7 +352,7 @@ export const LandingPage: React.FC = () => {
 
               <h4 className="font-bold text-[#24232B]">4. Technical Support & Attribution</h4>
               <p>
-                Developed by: <strong>Sai Ananya Gajjala</strong> (HT No: <strong>24EG105Q08</strong>). For software inquiries or support, contact <strong>24eg105q08@anurag.edu.in</strong>.
+                Developed by <strong>Sai Ananya Gajjala and Team</strong>. For software inquiries or support, contact <strong>+91 9046359498</strong> or <strong>24eg105q08@anurag.edu.in</strong>.
               </p>
             </div>
 
