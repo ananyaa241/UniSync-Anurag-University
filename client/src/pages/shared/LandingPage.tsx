@@ -292,11 +292,8 @@ export const LandingPage: React.FC = () => {
 
             <div className="text-center md:text-right text-[11px] text-gray-400 space-y-0.5">
               <p>Developed by <strong className="text-white">Sai Ananya Gajjala and Team</strong></p>
-              <p>
-                Contact: <a href="tel:+919046359498" className="text-gray-300 hover:text-white underline">+91 9046359498</a>
-                {' '}&bull;{' '}
-                <a href="mailto:24eg105q08@anurag.edu.in" className="text-gray-300 hover:text-white underline">24eg105q08@anurag.edu.in</a>
-              </p>
+              <p>Contact: <a href="tel:+919046359498" className="text-gray-300 hover:text-white underline">+91 9046359498</a></p>
+              <p>Email: <a href="mailto:24eg105q08@anurag.edu.in" className="text-gray-300 hover:text-white underline">24eg105q08@anurag.edu.in</a></p>
             </div>
           </div>
 
